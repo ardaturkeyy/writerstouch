@@ -12,7 +12,7 @@ const Career = (() => {
   const TITLES = [[1, 'Toy'], [3, 'Writer'], [5, 'Bomber'], [8, 'Style writer'], [11, 'All city'], [14, 'King'], [17, 'Old school king'], [20, 'Legend']];
   const title = l => TITLES.filter(t => l >= t[0]).pop()[1];
   const MISSIONS = {
-    spots: ['Finish 4 spots', 4, 90], stars: ['Meet 6 goals', 6, 100], perfect: ['Meet all 3 goals on one spot', 1, 90], drips: ['Leave 40 drips', 40, 80], escape: ['Outrun the patrol twice', 2, 110], clean: ['Win a chase with no bad letter', 1, 90], still: ['Stand still for 5 patrols', 5, 80], unseen: ['Finish 3 spots unseen', 3, 100],
+    spots: ['Finish 4 spots', 4, 90], stars: ['Meet 6 goals', 6, 100], perfect: ['Meet all 3 goals on one spot', 1, 90], drips: ['Leave 20 drips', 20, 80], escape: ['Outrun the patrol twice', 2, 110], clean: ['Win a chase with no bad letter', 1, 90], still: ['Stand still for 5 patrols', 5, 80], unseen: ['Finish 3 spots unseen', 3, 100],
     fills: ['Paint 15% of a wall twice, with cans', 2, 110], quick: ['Beat the fast time twice', 2, 100], colors: ['Use 8 colors, all spots together', 8, 80], ninety: ['Score 85 style or more', 1, 100], trace: ['Get 2 stars in Style school twice', 2, 110], rival: ['Take a wall back from a rival', 1, 100], daily: ['Finish the daily wall', 1, 90], long: ['Reach spot 3 of an All-nighter', 1, 140],
   };
   const RIVALS = ['KIRA', 'ZEPH', 'OHNO', 'MOB7'];

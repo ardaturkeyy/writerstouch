@@ -144,29 +144,6 @@ const Shop = (() => {
     return o });
   const pic = x => { const [t, id] = x[0].split(':'); return t === 'coat' ? cloth(id, x[4]) : t === 'pants' ? cloth('p:' + id, x[4]) : t === 'skin' ? `<span class="sw" data-skin="${id}"></span>` : t === 'cap' ? capSVG(x[5]) : t === 'can' ? canSVG(x[5], x[5].colors[0][1], false) : t === 'mark' ? markerSVG(x[5], x[5].colors[0][1], false) : svg(PIC[x[0]]) };
 
-  // you, in the mirror: the real pieces from the rail on a standing figure. d: { coat: [id, look], pants: [id, look], gear: ids, hold: item, skin }
-  const nest = (s, x, y, w, h, extra = '') => s.replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${h}" ${extra} `);
-  function doll(d) {
-    const [ck, c] = d.coat, [pk, p] = d.pants, G = d.gear, SK = '#d8a27e', SD = '#b9835f', hood = c.cut === 'hood', back = !!c.back, on = id => G.has('gear:' + id), hand = on('gloves') ? '#232228' : SK, fist = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="8" fill="${hand}"/><path d="M${x - 3} ${y + 2}v5M${x + 1} ${y + 2}v5" stroke="#000" stroke-opacity=".3" stroke-width="1.300"/>`;
-    const shoe = (x, m) => on('shoes') ? `<g transform="translate(${x} 296) scale(${m} 1)"><path d="M-10-14h17l11 11q3 4 2 8H-11z" fill="#d3222b"/><path d="M6-12l12 11q3 3 2 6H4z" fill="#f7f5ef"/><path d="M-11 4h31v5H-9q-3 0-2-5z" fill="#fff"/><path d="M1-9l6-3M4-5l6-3" stroke="#17151a" stroke-width="2"/></g>` : `<g transform="translate(${x} 296) scale(${m} 1)"><path d="M-10-13h16l11 11q3 3 2 7H-11z" fill="#e9e5da"/><path d="M-11 4h30v5H-9q-3 0-2-5z" fill="#b9b3a5"/></g>`;
-    const face = (y, s) => `<g transform="translate(80 ${y}) scale(${s})"><circle cx="-5" cy="0" r="1.700" fill="#17151a"/><circle cx="5" cy="0" r="1.700" fill="#17151a"/><path d="M-8-4.500l5-1M8-4.500l-5-1" stroke="#3a2419" stroke-width="1.600" stroke-linecap="round"/><path d="M0 1v4l-1.500 1" fill="none" stroke="${SD}" stroke-width="1.400"/><path d="M-3.500 9.500q4 2.500 7.500-.5" fill="none" stroke="#8a4b38" stroke-width="1.600" stroke-linecap="round"/></g>`;
-    let s = `<ellipse cx="80" cy="304" rx="54" ry="7" fill="#000" opacity=".35"/>`;
-    if (on('pack') && !back) s += `<path d="M40 100q0-26 40-26t40 26v62H40z" fill="#2f4a35"/>`;
-    s += p.shorts ? `<path d="M46 228h21l-2 60H51zM93 228h21l-5 60H95z" fill="${SK}"/><path d="M50 270h16v18H51zM94 270h16l-1 18H95z" fill="#f7f5ef"/>` : '';
-    s += shoe(57, -1) + shoe(103, 1) + nest(cloth('p:' + pk, p), 11, 150, 138, 138, 'overflow="visible"');
-    if (c.short) s += `<path d="M31 128L27 158M129 128L133 158" stroke="${SK}" stroke-width="10" stroke-linecap="round"/>`;
-    s += fist(28, 170) + (d.hold ? '' : fist(132, 170)) + nest(cloth(ck, { ...c, worn: 1 }), 20, 64, 120, 120, 'overflow="visible"');
-    // head and neck; a hood lies folded around the neck
-    const low = s => `<g transform="translate(0 38.500) scale(1 .6)">${s}</g>`, pouch = `<path d="M52 101q3-16 28-16t28 16q-6 12-28 15-22-3-28-15z" fill="${c.coat}"/>`, neck = `<path d="M72.500 68h15v28q-7.500 8-15 0z" fill="${SK}"/><path d="M72.500 74q7.500 9 15 0v5q-7.500 9-15 0z" fill="${SD}"/>`, skull = `<ellipse cx="80" cy="59" rx="14.500" ry="17" fill="${SK}"/><circle cx="65.500" cy="61" r="3.200" fill="${SK}"/><circle cx="94.500" cy="61" r="3.200" fill="${SK}"/>`, cap = '<path d="M64 55q-1-21 16-21t16 21q-16-5-32 0z" fill="#24222a"/>';
-    if (back) s += neck + skull + '<path d="M65.500 54h29q1 15-5 19-9.500 4-19 0-6-4-5-19z" fill="#3a2419"/>' + cap + '<path d="M63 51q17-6 34 0v7q-17-6-34 0z" fill="#34313d"/><path d="M75 47h10v5q-5-3-10 0z" fill="#3a2419"/>' + low(`<path d="M55 99q6-9 25-8t25 8q2 12-25 21-27-9-25-21z" fill="${c.coat}"/><path d="M55 99q6-9 25-8t25 8q-10 5-25 5t-25-5z" fill="#000" opacity=".3"/><path d="M55 99q-2 12 25 21 27-9 25-21M80 104v15" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.600"/>`);
-    else { if (hood) s += low(pouch + '<path d="M57 100q4-12 23-12t23 12q-5 9-23 13-18-4-23-13z" fill="#000" opacity=".5"/>'); s += neck; if (hood) s += low(`<path d="M53 97q-3 6 3 11 10 8 24 12 14-4 24-12 6-5 3-11-9 11-27 15-18-4-27-15z" fill="${c.coat}"/><path d="M53 97q9 11 27 15 18-4 27-15" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.600"/><path d="M56 108q10 8 24 12 14-4 24-12" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.400"/><path d="M73 117v11M87 117v11" stroke="#f7f5ef" stroke-width="1.800" stroke-linecap="round"/>`);
-      s += '<g transform="translate(0 3)">' + skull + face(61, 1.05) + cap + '<path d="M63 51q17-6 34 0v7q-17-6-34 0z" fill="#34313d"/><path d="M76 50h8v6h-8z" fill="#d3222b"/></g>' }
-    if (on('pack')) s += back ? `<g transform="translate(47 94) scale(.55)">${PIC['gear:pack']('none')}</g>` : `<path d="M58 95q-6 24-3 50M102 95q6 24 3 50" fill="none" stroke="#2f4a35" stroke-width="6"/><path d="M57 116h-6M103 116h6" stroke="#e8c04a" stroke-width="3"/>`;
-    if (on('tape')) s += `<g transform="translate(47 172) scale(.2)">${PIC['gear:tape']('none')}</g>`; if (on('radio')) s += `<g transform="translate(92 164) scale(.2)">${PIC['gear:radio']('none')}</g>`; if (on('refill')) s += `<g transform="translate(69 170) scale(.19)">${PIC['gear:refill']('none')}</g>`;
-    if (d.skin) s += `<foreignObject x="88" y="104" width="34" height="26"><div class="sw" data-skin="${d.skin}"></div></foreignObject>`;
-    if (d.hold) { const t = d.hold[0].split(':')[0], tall = t === 'mark' || t === 'can', h = tall ? 84 : t === 'cap' ? 30 : 46, w = tall ? 28 : h; s += nest(pic(d.hold), 132 - w / 2, tall ? 108 : 164 - h, w, h) + fist(132, 170) }
-    return `<svg viewBox="0 0 160 312" aria-hidden="true">${s}</svg>`;
-  }
 
   // the room behind the shelves
   const room = {}; function paintRoom(fit) { const key = fit ? 1 : 0;
@@ -196,5 +173,5 @@ const Shop = (() => {
     if (!fit) streetCat(x, 292, 560, .92);
     return room[key] = { wall: wc.toDataURL('image/jpeg', .84), desk: dc.toDataURL('image/png') };
   }
-  return { G, U, TOOL, STYLE, ALL, by, doll, cash, has, left, spend, merge, bag, use, pic, paintRoom };
+  return { cloth, G, U, TOOL, STYLE, ALL, by, cash, has, left, spend, merge, bag, use, pic, paintRoom };
 })();
