@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Writers Touch</title>
+<meta name="description" content="Write real graffiti tags with street markers, paint with spray cans, dodge the patrol and level up. Free, in your browser, on phone and computer.">
+<meta property="og:title" content="Writers Touch">
+<meta property="og:description" content="Get your name up. All over town.">
+<meta property="og:url" content="https://ardaturkeyy.github.io/writerstouch/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ardaturkeyy.github.io/writerstouch/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17151a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Writers Touch">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Modak&family=Sedgwick+Ave+Display&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="title">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cyl"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".2" stop-color="#fff" stop-opacity=".1"/><stop offset=".34" stop-color="#fff" stop-opacity=".5"/><stop offset=".46" stop-color="#fff" stop-opacity=".04"/><stop offset=".75" stop-color="#000" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient></defs></svg>
+
+<canvas id="wall" aria-label="The wall. Draw here with mouse, finger or pen."></canvas>
+<canvas id="stencil" aria-hidden="true"></canvas>
+<canvas id="ghost" aria-hidden="true" hidden></canvas>
+<p id="by"></p>
+<canvas id="rain" aria-hidden="true" hidden></canvas>
+<canvas id="air" aria-hidden="true" hidden></canvas>
+<div id="dark" aria-hidden="true"></div>
+<div id="pass" aria-hidden="true"></div>
+<div id="nib" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<div id="turn" role="dialog" aria-modal="true" aria-labelledby="turnT"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="ph"><rect x="36" y="14" width="48" height="92" rx="9"/><path class="scr" d="M42 24h36v72H42z"/><path class="tg" d="M50 70c4-16 7-24 9-24s0 18 3 18 5-14 8-14-1 12 3 12"/></g></svg><h2 id="turnT">Turn your phone</h2><p>Writers Touch is played sideways.</p><button id="turnGo" class="red" hidden>Turn it for me</button><small id="turnS">Nothing happens? Switch off the rotation lock of your phone.</small></div>
+<div id="flash" aria-hidden="true"></div>
+<div id="slowV" aria-hidden="true"></div>
+<i id="safe" aria-hidden="true"></i>
+<div id="cop" aria-hidden="true"></div>
+<div id="expo" role="status"></div>
+<div id="alert" role="status"></div>
+
+<main id="home"><div id="left">
+  <form id="hello" autocomplete="off">
+    <h1>Writers Touch</h1>
+    <label for="tagname">my name is</label>
+    <div class="nm"><input id="tagname" maxlength="10" spellcheck="false" value="Nova"><svg id="nameArt" aria-hidden="true"></svg></div>
+    <p>Get your name up. All over town.</p>
+  </form>
+  <div class="under"><div id="skins"></div><small id="early">Early access</small></div>
+  <div class="go">
+    <button id="goTour" class="big gold">City tour<small id="tourS"></small></button>
+    <button id="goNight" class="big red">Night run<small id="nightS"></small></button>
+    <button id="goSpray" class="big red">Spray yard<small>Cans and caps, freehand</small></button>
+    <button id="goDay" class="big">Daily wall<small id="dayS"></small></button>
+    <button id="goAll" class="big">All-nighter<small id="allS"></small></button>
+    <button id="goSchool" class="big">Style school<small>Guides, letters and tags</small></button>
+    <button id="goFree" class="big alt">Free wall<small>No rules, no XP</small></button>
+  </div>
+  <div class="go2">
+    <button id="goGallery" class="link" data-s="Gallery">Gallery</button>
+
+    <button id="goBook" class="link" data-s="Flicks">Your flicks</button>
+    <button id="goHow" class="link" data-s="How to">How to play and score</button>
+    <button id="goNotes" class="link" data-s="News">Patch notes</button>
+    <button id="goApp" class="link" data-s="App" hidden>Add to home screen</button>
+    <button id="goAcc" class="link" hidden>Sign in to save</button>
+  </div>
+  <p class="fine">Fan-made simulator, not affiliated with any brand. Color names follow shop listings, shades are matched by eye. Keep it on the screen, or on walls you may paint.</p>
+</div>
+<nav id="stores" aria-label="Stores">
+  <button id="goShop" class="store"><span>Corner store<small class="cash"></small></span></button>
+  <button id="goWear" class="store"><span>Clothes store<small class="cash"></small></span></button>
+</nav>
+<aside id="career" aria-label="Your career"></aside></main>
+<nav id="pager" aria-label="Menu pages"><button id="pgL"></button><span id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button id="pgR"></button></nav>
+
+<header id="hud">
+  <button id="back">Leave</button>
+  <button id="walls"><i id="wallThumb"></i><span id="wallName">Brick alley</span></button>
+  <div id="job"><b id="clock">1:30</b><span id="evt"></span><span id="nightN"></span><span id="heat" role="img" aria-label="Heat 0 of 100">Heat<i><u></u></i></span><ul id="goals"></ul><button id="dip" class="red">Done, dip</button></div>
+  <div id="les"><div><b id="lesT" role="status"></b><span id="lesP"></span></div><span id="lesS"></span><button id="lesAgain">Again</button><button id="lesNext">Next</button><button id="lesAll">All</button></div>
+  <span class="sp"></span>
+  <button id="undo">Undo</button>
+  <button id="buff">Buff</button>
+  <button id="slow" aria-pressed="false" title="Slow-mo (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 2h5M12 2v3M18.500 6.500l1.500-1.500"/><circle cx="12" cy="13.500" r="8"/><path class="hand" d="M12 13.500V8.500"/></svg><b>Slow-mo</b><i class="sw" aria-hidden="true"></i></button>
+  <button id="guideBtn" aria-pressed="true">Guide</button>
+  <button id="lights" aria-pressed="false">Night</button>
+  <button id="photo">Photo</button>
+</header>
+
+<section id="tray" aria-label="Markers and colors">
+  <div id="tip" aria-hidden="true"></div>
+  <div id="bar"><button id="barTool" aria-expanded="false" aria-label="Markers and tools"><i></i></button><div id="caps"></div><button id="barPump" class="red">Pump</button></div>
+  <div class="row">
+    <div id="rack"></div>
+    <div id="info">
+      <h2 id="mName"></h2><p id="mSpec"></p><p id="mNote"></p>
+      <label id="distL">Close<input id="dist" type="range" min="0" max="1" step=".01" aria-label="Distance of the can from the wall">Far</label>
+      <div class="tools"><button id="pump">Pump</button><button id="angL" aria-label="Rotate nib left">&#8634;</button><button id="angR" aria-label="Rotate nib right">&#8635;</button><button id="hide">Hide</button><button id="pickX">Done</button></div>
+    </div>
+  </div>
+</section>
+<button id="show">Markers</button>
+
+<section id="chase" aria-label="Chase. Draw each letter that pops up before time runs out." hidden>
+  <canvas id="run"></canvas>
+  <div id="runTop"><div id="runWord"></div><button id="runQuit">Give up</button></div>
+  <div id="runPts" aria-live="off"></div>
+  <div id="runSay" role="status"><b id="runMsg"></b><p id="runTip"></p></div>
+
+</section>
+<div id="trip" hidden aria-live="polite"><canvas></canvas><div><p id="tripA"></p><h2 id="tripB"></h2><span id="tripC"></span></div></div>
+<div id="sheet" hidden><div id="card" role="dialog" aria-modal="true"></div></div>
+<noscript>This game needs JavaScript.</noscript>
+<script src="markers.js"></script>
+<script src="surfaces.js"></script>
+<script src="cans.js"></script>
+<script src="pressure.js"></script>
+<script src="scenes.js"></script>
+<script src="tape.js"></script>
+<script src="engine.js"></script>
+<script src="music.js"></script>
+<script src="tags.js"></script>
+<script src="throws.js"></script>
+<script src="letters.js"></script>
+<script src="guide.js"></script>
+<script src="career.js"></script>
+<script src="shop.js"></script>
+<script src="judge-net.js"></script>
+<script src="judge.js"></script>
+<script src="chase.js"></script>
+<script src="notes.js"></script>
+<script src="menu.js"></script>
+<script src="game.js"></script>
+<script src="gallery.js"></script>
+<script src="config.js"></script>
+<script src="account.js"></script>
+<script src="install.js"></script>
+</body>
+</html>
